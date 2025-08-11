@@ -1,7 +1,28 @@
-/._Monitoring Algal Blooms in Northern Germany’s Lakes and Coastal Waters.pdf
-/._lakes_and_see
-/._sent3_severity.ipynb
-/._test_1.ipynb
-/Monitoring Algal Blooms in Northern Germany’s Lakes and Coastal Waters.pdf
-/images
+# .gitignore file for a project
+
 /lakes_and_see
+/input_folder/Ostsee/2016
+/input_folder/Ostsee/2017
+/input_folder/Ostsee/2018
+/input_folder/Ostsee/2019
+/input_folder/Ostsee/2020
+/input_folder/Ostsee/2021
+/input_folder/Ostsee/2022
+/input_folder/Ostsee/2023
+/input_folder/Ostsee/2024
+/input_folder/BothkamperSee
+/input_folder/Ruegen
+/input_folder/Ostsee/Demo_test
+
+/output/Ostsee/2016
+/output/Ostsee/2017
+/output/Ostsee/2018
+/output/Ostsee/2019
+/output/Ostsee/2020
+/output/Ostsee/2021
+/output/Ostsee/2022
+/output/Ostsee/2023
+/output/Ostsee/2024
+
+# Ignore macOS resource fork files
+**/._*
