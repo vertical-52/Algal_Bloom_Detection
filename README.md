@@ -282,7 +282,7 @@ This section explains how to set up the environment, run the Jupyter notebook, a
 
 ---
 
-### 1) Installation
+### 1. Installation
 
 > **Python 3.10+** is recommended. For macOS (including Apple Silicon), prefer `conda` to simplify `rasterio`/`GDAL` installation.
 
@@ -311,7 +311,7 @@ pip install numpy pandas matplotlib pillow scipy scikit-image plotly folium affi
 pip install rasterio geopandas shapely fiona  # may require system GDAL (see OS docs)
 ```
 
-### 2) Data Layout
+### 2. Data Layout
 
 Place Sentinel-3 OLCI Level-2 water products in a structured tree (example for the Baltic Sea):
 
@@ -330,7 +330,7 @@ Each date subfolder under a year should contain OLCI Level-2 TIFFs named consist
 pattern_sent3 = '*_L2_Water_{}_*.tiff'
 ```
 
-### 3) Launch the Notebook
+### 3. Launch the Notebook
 Open the main notebook and run cells top-to-bottom:
 ```bash
 jupyter notebook notebooks/sent3_severity.ipynb
@@ -342,7 +342,7 @@ The notebook demonstrates:
 - thresholding and severity classification,
 - exporting to PNG/GeoTIFF/SHP/Excel/HTML and GIF timelapse generation.
 
-### 4) Configure Parameters
+### 4. Configure Parameters
 These defaults are optimized for the western Baltic Sea (May–September):
 
 ```bash
@@ -372,7 +372,7 @@ severity_thresholds_sent3 = [0.35, 0.40, 0.45]   # -> levels 1/2/3
 
 > **Note:** For other regions/waters, you may need to tune thresholds and weights.
 
-### 5) Batch Processing (single call)
+### 5. Batch Processing (single call)
 Call `process_all_algae_rootlevel(...)` to iterate years/dates under a root folder and generate selected outputs:
 
 ```bash
@@ -401,7 +401,7 @@ process_all_algae_rootlevel(
 - If `'html'` is requested anywhere, also produces **multi-year summary plots** in `/summary_plots`.
 
 
-### 6) Inputs & Outputs
+### 6. Inputs & Outputs
 **Inputs**
 - `root_folder`: path to the region root (e.g., `.../input_folder/Ostsee`)
 - `bands`: list of required bands/products present as TIFFs per date (`B06, B08, B09, B10, CHL_OC4ME, CHL_NN`)
@@ -422,7 +422,7 @@ process_all_algae_rootlevel(
 By default, mirrored under `Algen_Project/output/Ostsee/<year>/algae_outputs_<year>_<type>/...`
 
 
-### 7) Minimal Quickstart
+### 7. Minimal Quickstart
 Process only **PNG** maps for a single year directory:
 
 ```bash
@@ -439,7 +439,7 @@ process_all_algae_rootlevel(
 )
 ```
 
-### 8) Tips & Troubleshooting
+### 8. Tips & Troubleshooting
 - **Cloud cover**: Prefer scenes with ≤10% clouds (or ensure ROI is cloud-free) for reliable statistics.
 - **CRS/areas**: Area statistics are computed in a projected CRS (reprojected if needed).
 - **RasterIO errors**: On macOS, use `conda-forge` builds for `rasterio/gdal/geopandas`.
